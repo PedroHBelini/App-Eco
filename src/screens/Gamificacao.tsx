@@ -2,9 +2,11 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 import React, { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import CartaoDesafio from '../components/CartaoDesafio';
+import CartaoRanking from '../components/CartaoRanking';
 import ModuloLayout, { useModuloStyles } from '../components/ModuloLayout';
 import SeloMedalha from '../components/SeloMedalha';
 import { useAtualizarAoFocar } from '../hooks/useAtualizarAoFocar';
+import { useRanking } from '../hooks/useRanking';
 import {
   atualizarGamificacao,
   avaliarDesafioDaSemana,
@@ -144,11 +146,16 @@ export default function Gamificacao({ usuario }: Props) {
   const medalhas = listarMedalhas(usuario.idUsuario);
   const conquistadas = medalhas.filter((m) => m.dataConquista !== null).length;
   const desafio = avaliarDesafioDaSemana(usuario.idUsuario);
+  const ranking = useRanking(usuario, desafio);
 
   return (
     <ModuloLayout titulo="Conquistas">
       <View style={styles.secao}>
         <CartaoDesafio avaliacao={desafio} />
+      </View>
+
+      <View style={styles.secao}>
+        <CartaoRanking ranking={ranking} />
       </View>
 
       <View style={estilos.recordes}>
