@@ -19,6 +19,8 @@ export interface Cores {
   ouro: string; // medalhas conquistadas
   ouroTexto: string; // texto sobre o ouro
   ouroSuave: string; // fundo do aviso de nova medalha
+  prata: string; // 2º lugar no ranking (texto por cima: ouroTexto)
+  bronze: string; // 3º lugar no ranking
   // Cor de cada módulo (ícones, barras de progresso e gráficos), tiradas da logo do Ciclo.
   agua: string;
   aguaSuave: string;
@@ -47,6 +49,8 @@ const claro: Cores = {
   ouro: '#f4d06f',
   ouroTexto: '#5e4708',
   ouroSuave: '#fdf4d8',
+  prata: '#cfd8dc',
+  bronze: '#e8b07a',
   agua: '#2186c4',
   aguaSuave: '#e1f0fa',
   sono: '#5a5fc8',
@@ -74,6 +78,8 @@ const escuro: Cores = {
   ouro: '#d9b34a',
   ouroTexto: '#2e2304',
   ouroSuave: '#332b14',
+  prata: '#9aa8ae',
+  bronze: '#c08a55',
   agua: '#5cb6ea',
   aguaSuave: '#163246',
   sono: '#9c9ff2',

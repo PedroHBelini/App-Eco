@@ -19,6 +19,7 @@ import {
   unidadeDoRecurso,
 } from '../data/repository';
 import { useAtualizarAoFocar } from '../hooks/useAtualizarAoFocar';
+import { useRanking } from '../hooks/useRanking';
 import { Medalha, Usuario } from '../models/types';
 import { Cores, coresDoModulo, FONTE_MARCA, Modulo } from '../theme/cores';
 import { useEstilos, useTema } from '../theme/TemaContext';
@@ -117,6 +118,7 @@ export default function Inicio({ usuario }: Props) {
 
   const ultimaConta = listarConsumos(id)[0];
   const desafio = avaliarDesafioDaSemana(id);
+  const posicaoNoRanking = useRanking(usuario, desafio)?.find((p) => p.ehVoce)?.posicao;
 
   return (
     <ScrollView contentContainerStyle={estilos.container}>
@@ -227,7 +229,9 @@ export default function Inicio({ usuario }: Props) {
           <Text style={styles.valor}>
             {desafio.atual} de {desafio.desafio.alvo} dias
           </Text>
-          <Text style={styles.valor}>{desafio.pontuacao} pontos</Text>
+          <Text style={styles.valor}>
+            {desafio.pontuacao} pts{posicaoNoRanking ? ` · ${posicaoNoRanking}º lugar` : ''}
+          </Text>
         </View>
         <BarraProgresso fracao={desafio.atual / desafio.desafio.alvo} />
       </CartaoModulo>
